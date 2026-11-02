@@ -45,7 +45,7 @@ container: Dockerfile.yamcs ## Build the YAMCS development image from this check
 	@command -v docker >/dev/null 2>&1 || { echo "Error: docker is not installed or not in PATH."; exit 1; }
 	@docker build -t $(YAMCS_IMAGE) -f Dockerfile.yamcs .
 
-copy-gsw-files: ## Copy component and DRM-level GSW files from the outer repo
+copy-gsw-files: ## Copy component and mission-level GSW files from the outer repo
 	@mkdir -p src/main/yamcs/mdb/components
 	@rm -rf src/main/yamcs/mdb/components/*
 	@for comp_dir in ../comp/*/gsw; do \
@@ -73,10 +73,16 @@ copy-gsw-files: ## Copy component and DRM-level GSW files from the outer repo
 			cp -f "$$proc_dir"/* "src/main/yamcs/procedures/components/$$comp_name/" 2>/dev/null || true; \
 		fi; \
 	done
-	@# DRM-level GSW files (not tied to one component): authored in
+	@# Mission-level GSW files (not tied to one component): authored in
 	@# ../cfg/$(MISSION)/gsw/, staged here the same way as the
 	@# per-component files above. Not committed in this submodule (see
 	@# .gitignore) -- always freshly copied from the outer repo.
+	@# Only the component directories are cleared above, so clear the loose mission-level files
+	@# too. Without this a mission is built with whatever the previously built mission staged.
+	@# Subdirectories are untouched: mdb/cfs is tracked and the components directories are cleared above.
+	@find src/main/yamcs/mdb -maxdepth 1 -type f -name '*.xtce' -delete
+	@find src/main/yamcs/displays -maxdepth 1 -type f -delete
+	@find src/main/yamcs/procedures -maxdepth 1 -type f -delete
 	@if [ -d ../cfg/$(MISSION)/gsw ]; then \
 		cp -f ../cfg/$(MISSION)/gsw/*.xtce src/main/yamcs/mdb/ 2>/dev/null || true; \
 		cp -f ../cfg/$(MISSION)/gsw/displays/* src/main/yamcs/displays/ 2>/dev/null || true; \
