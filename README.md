@@ -9,7 +9,7 @@ This is a fork of the [Yamcs Quickstart](https://github.com/yamcs/quickstart), c
 
 ## Prerequisites
 
-* Java 17+
+* Java 21+
   * For Ubuntu WSL:
     * `sudo apt install openjdk-17-jdk`
     * Add the following to your `~/.bashrc` file:
@@ -157,7 +157,7 @@ See `examples_automation.py` for patterns including:
 
 ## Bundling
 
-Running through Maven is useful during development, but it is not recommended for production environments. Instead bundle up your Yamcs application in a tar.gz file:
+If you prefer to deploy without Maven, you can bundle up your Yamcs application in a tar.gz file:
 
     ./mvnw package
 

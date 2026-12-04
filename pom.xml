@@ -14,9 +14,9 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <!--
     Update this to the latest Yamcs release.
-    Check https://mvnrepository.com/artifact/org.yamcs/yamcs-core
+    Check https://github.com/yamcs/yamcs/releases
     -->
-    <yamcsVersion>5.13.0</yamcsVersion>
+    <yamcsVersion>5.13.7</yamcsVersion>
   </properties>
 
   <dependencies>
@@ -50,18 +50,13 @@
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.15.0</version>
         <configuration>
-          <release>17</release>
+          <release>21</release>
         </configuration>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-site-plugin</artifactId>
-        <version>3.21.0</version>
       </plugin>
       <plugin>
         <groupId>org.yamcs</groupId>
         <artifactId>yamcs-maven-plugin</artifactId>
-        <version>1.3.7</version>
+        <version>1.3.11</version>
         <executions>
           <!-- Detect plugins, if any -->
           <execution>
@@ -93,7 +88,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-project-info-reports-plugin</artifactId>
-        <version>3.4.3</version>
+        <version>3.6.0</version>
       </plugin>
     </plugins>
   </reporting>
