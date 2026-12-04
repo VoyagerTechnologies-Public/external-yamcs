@@ -24,7 +24,7 @@
 #        tools/check-public-images.sh --pull "${IMAGE}:0.0.0"
 #
 
-FROM maven:3.9.16-eclipse-temurin-17-noble@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+FROM maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
 
 LABEL org.opencontainers.image.title="shire-yamcs" \
       org.opencontainers.image.description="Build environment for SHIRE YAMCS ground software" \
@@ -38,5 +38,8 @@ COPY pom.xml ./
 COPY mvnw mvnw.cmd ./
 COPY .mvn .mvn/
 
-# Pre-fetch Maven dependencies so builds don't re-download on every run
-RUN mvn dependency:go-offline -B && cp pom.xml /baseline-pom.xml
+# Pre-fetch Maven dependencies so builds don't re-download on every run.
+# go-offline resolves each library with its own metadata and so misses the
+# dependencyManagement overrides in pom.xml; dependency:resolve fetches the
+# project's real classpath, so the offline build finds the overridden versions.
+RUN mvn dependency:go-offline -B && mvn dependency:resolve -B && cp pom.xml /baseline-pom.xml

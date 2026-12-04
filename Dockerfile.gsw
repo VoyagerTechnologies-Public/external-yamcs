@@ -23,7 +23,7 @@ COPY src/ src/
 # Build the application
 RUN cmp /baseline-pom.xml pom.xml && mvn -o -B clean package -DskipTests
 
-# Keep Maven and the JDK in the build stage; Yamcs needs only Java 17 at runtime.
+# Keep Maven and the JDK in the build stage; Yamcs needs only Java 21 at runtime.
 FROM ghcr.io/voyagertechnologies-public/shire-yamcs-runtime:0.0.0
 WORKDIR /app
 

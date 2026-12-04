@@ -17,7 +17,32 @@
     Check https://github.com/yamcs/yamcs/releases
     -->
     <yamcsVersion>5.13.7</yamcsVersion>
+    <!--
+    SHIRE security overrides. Yamcs 5.13.7 and 5.14.2 still pull in Netty 4.1.130
+    and Guava 33.3.1/33.7.1, which have published advisories fixed in the versions
+    below. Remove these and the dependencyManagement block once Yamcs ships fixed
+    versions (check with osv-scanner against this pom).
+    -->
+    <nettyVersion>4.1.141.Final</nettyVersion>
+    <guavaVersion>33.8.0-jre</guavaVersion>
   </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>io.netty</groupId>
+        <artifactId>netty-bom</artifactId>
+        <version>${nettyVersion}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>com.google.guava</groupId>
+        <artifactId>guava</artifactId>
+        <version>${guavaVersion}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
 
   <dependencies>
     <!-- Yamcs core framework -->
