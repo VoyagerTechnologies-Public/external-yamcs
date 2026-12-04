@@ -16,6 +16,12 @@
 #          --tag "${IMAGE}:0.0.0" --push -f yamcs/Dockerfile.viewer-base yamcs
 #   5. Verify the published platforms:
 #        docker buildx imagetools inspect "${IMAGE}:0.0.0"
+#   6. Make the package public (new packages start private): organization
+#      Packages > the package > Package settings > Change visibility >
+#      Public, then link it to the shire repository.
+#   7. Verify anonymous access with an empty Docker config, no login. --pull
+#      replaces a local build of the same tag, so run it where that is fine:
+#        tools/check-public-images.sh --pull "${IMAGE}:0.0.0"
 #
 FROM node:24-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6
 WORKDIR /viewer

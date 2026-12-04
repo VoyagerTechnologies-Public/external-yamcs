@@ -4,7 +4,7 @@
 #
 # Local, native-platform build: make container (from repo root)
 #
-# Publish a multi-platform image to your own GHCR namespace (from repo root):
+# Manual multi-platform GHCR publish (from repo root):
 #   1. Create a GitHub token with write:packages, then use it as the password for:
 #        docker login ghcr.io -u YOUR_GITHUB_USER
 #   2. Create and bootstrap a multi-platform builder (one time):
@@ -16,6 +16,12 @@
 #          --tag "${IMAGE}:0.0.0" --push -f yamcs/Dockerfile.yamcs yamcs
 #   4. Verify the published platforms:
 #        docker buildx imagetools inspect "${IMAGE}:0.0.0"
+#   5. Make the package public (new packages start private): organization
+#      Packages > the package > Package settings > Change visibility >
+#      Public, then link it to the shire repository.
+#   6. Verify anonymous access with an empty Docker config, no login. --pull
+#      replaces a local build of the same tag, so run it where that is fine:
+#        tools/check-public-images.sh --pull "${IMAGE}:0.0.0"
 #
 
 FROM maven:3.9.16-eclipse-temurin-17-noble@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584

@@ -16,6 +16,12 @@
 #          --tag "${IMAGE}:0.0.0" --push -f yamcs/Dockerfile.runtime-base yamcs
 #   5. Verify the published platforms:
 #        docker buildx imagetools inspect "${IMAGE}:0.0.0"
+#   6. Make the package public (new packages start private): organization
+#      Packages > the package > Package settings > Change visibility >
+#      Public, then link it to the shire repository.
+#   7. Verify anonymous access with an empty Docker config, no login. --pull
+#      replaces a local build of the same tag, so run it where that is fine:
+#        tools/check-public-images.sh --pull "${IMAGE}:0.0.0"
 #
 FROM eclipse-temurin:17-jre-noble@sha256:d1b6f76d8112c41f1068597741f0c0bda36d323365078e685381f72e5ec51ca0
 RUN apt-get update && apt-get install -y --no-install-recommends \
