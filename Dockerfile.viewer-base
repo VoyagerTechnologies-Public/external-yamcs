@@ -23,7 +23,9 @@
 #      replaces a local build of the same tag, so run it where that is fine:
 #        tools/check-public-images.sh --pull "${IMAGE}:0.0.0"
 #
-FROM node:24-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6
+FROM node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143
+# Pick up Debian security fixes published after the pinned base digest.
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 WORKDIR /viewer
 COPY visualization/package.json visualization/package-lock.json ./
 RUN npm ci && mkdir /baseline && \
