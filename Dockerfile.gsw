@@ -1,5 +1,5 @@
 # SHIRE YAMCS GSW with offline Cesium visualization.
-FROM ghcr.io/voyagertechnologies-public/shire-viewer-base:0.0.0 AS viewer
+FROM ghcr.io/voyagertechnologies-public/shire-viewer-base:0.0.1 AS viewer
 WORKDIR /viewer
 COPY visualization/package*.json ./
 RUN cmp /baseline/package.json package.json && \
@@ -12,7 +12,7 @@ RUN node --test test/*.test.ts && npm run build
 
 #
 
-FROM ghcr.io/voyagertechnologies-public/shire-yamcs:0.0.0 AS builder
+FROM ghcr.io/voyagertechnologies-public/shire-yamcs:0.0.1 AS builder
 WORKDIR /app
 
 # Copy files
@@ -24,7 +24,7 @@ COPY src/ src/
 RUN cmp /baseline-pom.xml pom.xml && mvn -o -B clean package -DskipTests
 
 # Keep Maven and the JDK in the build stage; Yamcs needs only Java 21 at runtime.
-FROM ghcr.io/voyagertechnologies-public/shire-yamcs-runtime:0.0.0
+FROM ghcr.io/voyagertechnologies-public/shire-yamcs-runtime:0.0.1
 WORKDIR /app
 
 # Copy the built application from builder stage
