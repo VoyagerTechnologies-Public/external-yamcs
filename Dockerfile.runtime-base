@@ -13,12 +13,18 @@
 #   4. Build and push the image plus its multi-platform manifest:
 #        export IMAGE=ghcr.io/voyagertechnologies-public/shire-yamcs-runtime
 #        docker buildx build --platform linux/amd64,linux/arm64 \
-#          --tag "${IMAGE}:0.0.0" --push -f yamcs/Dockerfile.runtime-base yamcs
+#          --tag "${IMAGE}:0.0.1" --push -f yamcs/Dockerfile.runtime-base yamcs
 #   5. Verify the published platforms:
-#        docker buildx imagetools inspect "${IMAGE}:0.0.0"
+#        docker buildx imagetools inspect "${IMAGE}:0.0.1"
+#   6. Make the package public (new packages start private): organization
+#      Packages > the package > Package settings > Change visibility >
+#      Public, then link it to the shire repository.
+#   7. Verify anonymous access with an empty Docker config, no login. --pull
+#      replaces a local build of the same tag, so run it where that is fine:
+#        tools/check-public-images.sh --pull "${IMAGE}:0.0.1"
 #
-FROM eclipse-temurin:17-jre-noble@sha256:d1b6f76d8112c41f1068597741f0c0bda36d323365078e685381f72e5ec51ca0
-RUN apt-get update && apt-get install -y --no-install-recommends \
+FROM eclipse-temurin:21-jre-noble@sha256:d8c4be3c3bfbb003cf84ce7ad32dd73533cee8f21bd8a0a1f9a38eaddcdfd443
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     curl python3 python3-requests && rm -rf /var/lib/apt/lists/*
 LABEL org.opencontainers.image.title="shire-yamcs-runtime" \
       org.opencontainers.image.description="Runtime dependencies for SHIRE Yamcs ground software" \

@@ -9,11 +9,11 @@ This is a fork of the [Yamcs Quickstart](https://github.com/yamcs/quickstart), c
 
 ## Prerequisites
 
-* Java 17+
+* Java 21+
   * For Ubuntu WSL:
-    * `sudo apt install openjdk-17-jdk`
+    * `sudo apt install openjdk-21-jdk`
     * Add the following to your `~/.bashrc` file:
-      * `export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64`
+      * `export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64`
       * `export PATH=$JAVA_HOME/bin:$PATH`
 * Python 3.8+ (for commanding scripts)
 * Linux x64/aarch64, macOS x64/aarch64, or Windows x64
@@ -157,7 +157,7 @@ See `examples_automation.py` for patterns including:
 
 ## Bundling
 
-Running through Maven is useful during development, but it is not recommended for production environments. Instead bundle up your Yamcs application in a tar.gz file:
+If you prefer to deploy without Maven, you can bundle up your Yamcs application in a tar.gz file:
 
     ./mvnw package
 

@@ -4,7 +4,7 @@
 #
 # Local, native-platform build: make container (from repo root)
 #
-# Publish a multi-platform image to your own GHCR namespace (from repo root):
+# Manual multi-platform GHCR publish (from repo root):
 #   1. Create a GitHub token with write:packages, then use it as the password for:
 #        docker login ghcr.io -u YOUR_GITHUB_USER
 #   2. Create and bootstrap a multi-platform builder (one time):
@@ -13,12 +13,18 @@
 #   3. Build and push the image plus its multi-platform manifest:
 #        export IMAGE=ghcr.io/voyagertechnologies-public/shire-yamcs
 #        docker buildx build --platform linux/amd64,linux/arm64 \
-#          --tag "${IMAGE}:0.0.0" --push -f yamcs/Dockerfile.yamcs yamcs
+#          --tag "${IMAGE}:0.0.1" --push -f yamcs/Dockerfile.yamcs yamcs
 #   4. Verify the published platforms:
-#        docker buildx imagetools inspect "${IMAGE}:0.0.0"
+#        docker buildx imagetools inspect "${IMAGE}:0.0.1"
+#   5. Make the package public (new packages start private): organization
+#      Packages > the package > Package settings > Change visibility >
+#      Public, then link it to the shire repository.
+#   6. Verify anonymous access with an empty Docker config, no login. --pull
+#      replaces a local build of the same tag, so run it where that is fine:
+#        tools/check-public-images.sh --pull "${IMAGE}:0.0.1"
 #
 
-FROM maven:3.9.16-eclipse-temurin-17-noble@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+FROM maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
 
 LABEL org.opencontainers.image.title="shire-yamcs" \
       org.opencontainers.image.description="Build environment for SHIRE YAMCS ground software" \
@@ -32,5 +38,8 @@ COPY pom.xml ./
 COPY mvnw mvnw.cmd ./
 COPY .mvn .mvn/
 
-# Pre-fetch Maven dependencies so builds don't re-download on every run
-RUN mvn dependency:go-offline -B && cp pom.xml /baseline-pom.xml
+# Pre-fetch Maven dependencies so builds don't re-download on every run.
+# go-offline resolves each library with its own metadata and so misses the
+# dependencyManagement overrides in pom.xml; dependency:resolve fetches the
+# project's real classpath, so the offline build finds the overridden versions.
+RUN mvn dependency:go-offline -B && mvn dependency:resolve -B && cp pom.xml /baseline-pom.xml
